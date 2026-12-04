@@ -22,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'profile_image',
     ];
 
     /**
@@ -45,5 +47,12 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function stocks(){
+        return $this->hasMany(Stock::class,'created_by');
+    }
+    public function customers(){
+        return $this->hasMany(Customer::class,'created_by');
     }
 }
