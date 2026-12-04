@@ -13,6 +13,18 @@ return new class extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
+            $table->string('name',100);
+            $table->char('phone',10)->unique();
+            $table->string('email',150)->nullable();
+            $table->string('address',255)->nullable();
+
+
+             //Foreign key(if user delete,it will be null)
+             $table->foreignId('created_by')
+                    ->nullable()
+                    ->constrained('users')
+                    ->nullOnDelete();
+
             $table->timestamps();
         });
     }
