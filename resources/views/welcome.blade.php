@@ -44,6 +44,7 @@
     x-data="{
           loginModal: {{ $errors->any() ? 'true' : 'false' }},
           showPassword: false,
+          showForgotNote: false,
           activeSlide: 0,
           touchStartX: 0,
           touchEndX: 0,
@@ -345,12 +346,15 @@
                             class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
                         <span>Remember me</span>
                     </label>
-                    @if (Route::has('password.request'))
-                        <a href="{{ route('password.request') }}"
-                            class="font-semibold text-emerald-600 hover:text-emerald-700">
-                            Forgot password?
-                        </a>
-                    @endif
+                    <button type="button" @click="showForgotNote = !showForgotNote"
+                        class="font-semibold text-emerald-600 hover:text-emerald-700 cursor-pointer">
+                        Forgot password?
+                    </button>
+                </div>
+                <div x-cloak x-show="showForgotNote" x-transition
+                    class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 leading-relaxed">
+                    <strong>POS Security Policy:</strong> Staff members should contact the Store Admin to reset a
+                    forgotten password. Admins should use the offline recovery procedure.
                 </div>
 
                 <button type="submit"

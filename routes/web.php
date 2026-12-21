@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\CustomAuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminUserController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,3 +30,7 @@ Route::post('/login', [CustomAuthController::class, 'login'])
 Route::post('/logout', [CustomAuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::post('/admin/users/{user}/reset-password', [AdminUserController::class, 'resetPassword'])
+    ->middleware('auth')
+    ->name('admin.users.reset-password');
