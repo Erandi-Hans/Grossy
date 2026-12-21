@@ -8,14 +8,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::post('/login', [CustomAuthController::class, 'login'])
-    ->middleware('guest')
-    ->name('login');
-
-Route::post('/logout', [CustomAuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
-
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
@@ -26,4 +18,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+
 require __DIR__.'/auth.php';
+
+
+Route::post('/login', [CustomAuthController::class, 'login'])
+    ->middleware('guest')
+    ->name('login.submit');
+
+Route::post('/logout', [CustomAuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');

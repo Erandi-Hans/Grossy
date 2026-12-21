@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Repositories\Conracts;
+namespace App\Repositories\Contracts;
 
 use App\Models\User;
 

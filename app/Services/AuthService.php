@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\User; 
-use App\Repositories\Conracts\UserRepositoryInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 

@@ -11,8 +11,8 @@ class UserObserver
         if($user->wasChanged('last_login_at') && $user->last_login_at !== null) {
             LoginLog::create([
                'user_id' => $user -> id,
-               'ip_address'=> request()->id(),
-               'user-agent'=>request()->userAgent(),
+               'ip_address'=> request()->ip(),
+               'user_agent'=>request()->userAgent(),
                'logged_in_at'=>$user->last_login_at, 
             ]);
         }

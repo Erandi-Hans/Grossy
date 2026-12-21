@@ -1,7 +1,7 @@
 <?php 
  namespace App\Factories\Redirects;
 
- use app\Factories\Contracts\LoginRedirectStrategy;
+ use App\Factories\Contracts\LoginRedirectStrategy;
  use Illuminate\Http\RedirectResponse;
 
  class AdminRedirectStrategy implements LoginRedirectStrategy{
