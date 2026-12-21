@@ -1,11 +1,20 @@
 <?php
 
+use App\Http\Controllers\Auth\CustomAuthController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::post('/login', [CustomAuthController::class, 'login'])
+    ->middleware('guest')
+    ->name('login');
+
+Route::post('/logout', [CustomAuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
