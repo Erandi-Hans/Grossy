@@ -12,14 +12,21 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('stocks', function (Blueprint $table) {
+
             $table->id();
-            $table->string('code',20)->unique();
-            $table->string('name',100);
+            $table->string('sku', 50)->unique();
+            $table->string('name');
+            $table->string('category', 100)->index();
+            $table->string('unit', 30)->default('pcs');
+            $table->decimal('cost_price', 10, 2)->default(0.00);
+            $table->decimal('unit_price', 10, 2);
             $table->unsignedInteger('quantity')->default(0);
-            $table->decimal('unit_price',10,2);
             $table->unsignedInteger('reorder_level')->default(10);
             $table->string('image',255)->nullable();
             $table->string('description',255)->nullable();
+            $table->date('expiry_date')->nullable();
+            $table->boolean('is_active')->default(true)->index();
+            $table->timestamps();
 
             //Foreign key(if user delete,it will be null)
             $table->foreignId('created_by')
