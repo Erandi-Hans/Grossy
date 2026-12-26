@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Customer;
 use App\Repositories\Contracts\CustomerRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 
 class CustomerService
 {
@@ -38,7 +39,10 @@ class CustomerService
      */
     public function createCustomer(array $data): Customer
     {
-        return $this->customerRepository->create($this->preparePayload($data));
+       $payload = $this->preparePayload($data);
+    $payload['created_by'] = Auth::id();
+
+    return $this->customerRepository->create($payload);
     }
 
     /**

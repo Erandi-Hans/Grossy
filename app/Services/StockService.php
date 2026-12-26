@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Stock;
 use App\Repositories\Contracts\StockRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 
 class StockService
 {
@@ -39,10 +40,13 @@ class StockService
     /**
      * Create a new stock item with normalized input data.
      */
-    public function createStock(array $data): Stock
-    {
-        return $this->stockRepository->create($this->preparePayload($data));
-    }
+  public function createStock(array $data): Stock
+{
+    $payload = $this->preparePayload($data);
+    $payload['created_by'] = Auth::id();
+
+    return $this->stockRepository->create($payload);
+}
 
     /**
      * Update an existing stock item with normalized input data.
