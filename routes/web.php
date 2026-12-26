@@ -5,6 +5,8 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\StockController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -28,6 +30,13 @@ Route::middleware(['auth', 'admin'])
         Route::post('users/{user}/reset-password', [AdminUserController::class, 'resetPassword'])
             ->name('users.reset-password');
     });
+
+
+    // Authenticated POS modules accessible to both Admin and Staff users.
+Route::middleware(['auth'])->group(function () {
+    Route::resource('stocks', StockController::class)->except(['show']);
+    Route::resource('customers', CustomerController::class)->except(['show']);
+});
 
 
 require __DIR__.'/auth.php';
