@@ -17,7 +17,9 @@ return new class extends Migration
             $table->char('phone',10)->unique();
             $table->string('email',150)->nullable();
             $table->string('address',255)->nullable();
-
+            $table->unsignedInteger('loyalty_points')->default(0);
+            $table->boolean('is_active')->default(true)->index();
+          
 
              //Foreign key(if user delete,it will be null)
              $table->foreignId('created_by')
