@@ -226,4 +226,4 @@ php artisan db:seed --class=CustomerSeeder
 
 ## License
 
-Specify your project license here (e.g., MIT). If adding the MIT license, include a `LICENSE` file in the repository root.
+MIT
