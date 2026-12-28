@@ -95,6 +95,9 @@ class Stock extends Model
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-
+public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+{
+    return $this->belongsTo(Category::class);
+}
     
 }

@@ -86,16 +86,42 @@
                 <span>Dashboard</span>
             </a>
 
-            @if ($currentUser?->role === 'admin' && Route::has('admin.users.index'))
-                <a href="{{ route('admin.users.index') }}"
-                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.users.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                    </svg>
-                    <span>Users</span>
-                </a>
+            @if ($currentUser?->role === 'admin')
+                @if (Route::has('admin.users.index'))
+                    <a href="{{ route('admin.users.index') }}"
+                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.users.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <span>Users</span>
+                    </a>
+                @endif
+
+                @if (Route::has('admin.categories.index'))
+                    <a href="{{ route('admin.categories.index') }}"
+                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.categories.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M7 7h.01M7 3h5a2 2 0 011.414.586l7 7a2 2 0 010 2.828l-5 5a2 2 0 01-2.828 0l-7-7A2 2 0 013 10V5a2 2 0 012-2h2z" />
+                        </svg>
+                        <span>Categories</span>
+                    </a>
+                @else
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 cursor-not-allowed">
+                        <div class="flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M7 7h.01M7 3h5a2 2 0 011.414.586l7 7a2 2 0 010 2.828l-5 5a2 2 0 01-2.828 0l-7-7A2 2 0 013 10V5a2 2 0 012-2h2z" />
+                            </svg>
+                            <span>Categories</span>
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100">Soon</span>
+                    </div>
+                @endif
             @endif
 
             @if (Route::has('stocks.index'))
@@ -203,7 +229,8 @@
                         <div class="hidden sm:block text-left leading-tight">
                             <p class="text-xs font-bold text-slate-900 max-w-28 truncate">{{ $currentUser?->name }}</p>
                             <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">
-                                {{ $currentUser?->role }}</p>
+                                {{ $currentUser?->role }}
+                            </p>
                         </div>
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -242,6 +269,12 @@
             @if (session('status'))
                 <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-medium text-emerald-800">
                     {{ session('status') }}
+                </div>
+            @endif
+
+            @if (session('success'))
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-medium text-emerald-800">
+                    {{ session('success') }}
                 </div>
             @endif
 

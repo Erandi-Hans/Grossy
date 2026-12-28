@@ -30,6 +30,8 @@ Route::middleware(['auth', 'admin'])
         Route::resource('users', AdminUserController::class)->except(['show']);
         Route::post('users/{user}/reset-password', [AdminUserController::class, 'resetPassword'])
             ->name('users.reset-password');
+            // Inside Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(...)
+Route::resource('categories', AdminCategoryController::class)->except(['show']); 
     });
 
 
@@ -59,5 +61,3 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
-// Inside Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(...)
-Route::resource('categories', AdminCategoryController::class)->except(['show']); 

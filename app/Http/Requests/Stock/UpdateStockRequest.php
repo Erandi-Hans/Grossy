@@ -36,11 +36,12 @@ class UpdateStockRequest extends FormRequest
     {
         $routeStock = $this->route('stock');
         $stockId = $routeStock instanceof Stock ? $routeStock->id : $routeStock;
+        
 
         return [
             'sku'           => ['required', 'string', 'max:50', Rule::unique('stocks', 'sku')->ignore($stockId)],
             'name'          => ['required', 'string', 'max:255'],
-            'category'      => ['required', 'string', Rule::in(Stock::CATEGORIES)],
+
             'unit'          => ['required', 'string', Rule::in(Stock::UNITS)],
             'cost_price'    => ['required', 'numeric', 'min:0', 'max:9999999.99'],
             'unit_price'    => ['required', 'numeric', 'min:0', 'max:9999999.99'],
@@ -64,4 +65,7 @@ class UpdateStockRequest extends FormRequest
             'unit.in'     => 'Please select a valid unit of measurement.',
         ];
     }
+    
+
+    
 }

@@ -13,19 +13,21 @@ class StockRepository implements StockRepositoryInterface
      */
     public function paginateWithFilters(
         ?string $search = null,
-        ?string $category = null,
+        ?int $categoryId = null,
         ?string $status = null,
         int $perPage = 10
     ): LengthAwarePaginator {
         return Stock::query()
+            ->with('category')
             // Group OR conditions so they do not override category or status filters.
             ->when(filled($search), function ($query) use ($search) {
                 $query->where(function ($subQuery) use ($search) {
                     $subQuery->where('name', 'like', "%{$search}%")
-                             ->orWhere('sku', 'like', "%{$search}%");
+                             ->orWhere('sku', 'like', "%{$search}%")
+                             ->orWhereHas('category', fn ($cq) => $cq->where('name', 'like', "%{$search}%"));
                 });
             })
-            ->when(filled($category), fn ($query) => $query->where('category', $category))
+            ->when(! empty($categoryId), fn ($q) => $q->where('category_id', $categoryId))
             ->when($status === 'in_stock', fn ($query) => $query->whereColumn('quantity', '>', 'reorder_level'))
             ->when($status === 'low_stock', function ($query) {
                 $query->where('quantity', '>', 0)
@@ -57,7 +59,7 @@ class StockRepository implements StockRepositoryInterface
      */
     public function findById(int $id): ?Stock
     {
-        return Stock::find($id);
+        return Stock::with('category')->find($id);
     }
 
     /**

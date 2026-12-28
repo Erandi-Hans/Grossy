@@ -12,7 +12,7 @@ interface StockRepositoryInterface
      */
     public function paginateWithFilters(
         ?string $search = null,
-        ?string $category = null,
+        ?int $categoryId = null,
         ?string $status = null,
         int $perPage = 10
     ): LengthAwarePaginator;

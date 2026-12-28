@@ -1,3 +1,8 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+select:not([multiple]):not([size]) {
+    padding-right: 2.5rem;
+    background-position: right 0.75rem center;
+}

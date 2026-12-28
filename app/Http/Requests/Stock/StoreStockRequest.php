@@ -37,7 +37,7 @@ class StoreStockRequest extends FormRequest
         return [
             'sku'           => ['required', 'string', 'max:50', 'unique:stocks,sku'],
             'name'          => ['required', 'string', 'max:255'],
-            'category'      => ['required', 'string', Rule::in(Stock::CATEGORIES)],
+'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('is_active', true)],
             'unit'          => ['required', 'string', Rule::in(Stock::UNITS)],
             'cost_price'    => ['required', 'numeric', 'min:0', 'max:9999999.99'],
             // Omit 'gte:cost_price' to permit promotional or clearance pricing below cost.
