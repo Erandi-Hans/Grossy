@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\Admin\AdminCategoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -57,3 +58,6 @@ Route::post('/admin/users/{user}/reset-password', [AdminUserController::class, '
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
+
+// Inside Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(...)
+Route::resource('categories', AdminCategoryController::class)->except(['show']); 

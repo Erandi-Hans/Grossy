@@ -26,6 +26,11 @@ class AppServiceProvider extends ServiceProvider
         // Bind Stock and Customer contracts to their Eloquent implementations (DIP).
         $this->app->bind(StockRepositoryInterface::class, StockRepository::class);
         $this->app->bind(CustomerRepositoryInterface::class, CustomerRepository::class);
+
+        $this->app->bind(
+            \App\Repositories\Contracts\CategoryRepositoryInterface::class,
+            \App\Repositories\Eloquent\CategoryRepository::class
+        );
     }
 
     /**
