@@ -98,7 +98,7 @@
                                 <p class="text-xs font-mono text-slate-500">{{ $stock->sku }}</p>
                             </td>
                             <td class="px-6 py-4 text-xs font-semibold text-slate-600">
-                                {{ $stock->category }}
+                                {{ $stock->category?->name ?? '—' }}
                             </td>
                             <td class="px-6 py-4">
                                 <p class="font-bold text-slate-900">{{ number_format((float) $stock->unit_price, 2) }}</p>
